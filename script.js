@@ -83,7 +83,7 @@ const UI = {
     assumptionFork: "In this simulation, we assume fork() succeeds. In the parent process, fork() returns a positive value, which is the child PID. In the child process, fork() returns 0. A negative value means child creation failed.",
     defsTitle: "Function Definitions",
     defsSubtitle: "Core functions used in the Operating Systems labs",
-    defHeader: "Header File",
+    // defHeader: "Header File",
     defUsage: "Usage",
     defEnglish: "English",
     defArabic: "Arabic",
@@ -104,7 +104,7 @@ const FUNCTIONS = [
     ar: "هي استدعاء نظام يُستخدم لإنشاء عملية جديدة. تصبح العملية الجديدة هي العملية الابن للعملية التي استدعت الدالة. بعد ذلك، يكمل كل من العملية الأب والعملية الابن التنفيذ من التعليمة التالية.",
     usageEn: "Used when a program needs to create a child process.",
     usageAr: "يُستخدم عندما يحتاج البرنامج إلى إنشاء عملية ابن.",
-    header: "#include <unistd.h>"
+    // header: "#include <unistd.h>"
   },
   {
     name: "perror()",
@@ -112,7 +112,7 @@ const FUNCTIONS = [
     ar: "هي دالة لمعالجة الأخطاء في لغة C. تعرض رسالة خطأ توضّح آخر خطأ حدث أثناء استدعاء دالة مكتبية أو استدعاء نظام.",
     usageEn: "Used to print the reason of the last error.",
     usageAr: "تُستخدم لطباعة سبب آخر خطأ حدث.",
-    header: "#include <stdio.h>"
+    // header: "#include <stdio.h>"
   },
   {
     name: "getpid()",
@@ -120,7 +120,7 @@ const FUNCTIONS = [
     ar: "تسترجع رقم تعريف العملية المعيّن للعملية الحالية.",
     usageEn: "Used to know the PID of the current running process.",
     usageAr: "تُستخدم لمعرفة رقم تعريف العملية الحالية.",
-    header: "#include <unistd.h>"
+    // header: "#include <unistd.h>"
   },
   {
     name: "getppid()",
@@ -128,7 +128,7 @@ const FUNCTIONS = [
     ar: "تسترجع رقم تعريف العملية الأب للعملية الحالية.",
     usageEn: "Used to know the PID of the parent process.",
     usageAr: "تُستخدم لمعرفة رقم تعريف العملية الأب.",
-    header: "#include <unistd.h>"
+    // header: "#include <unistd.h>"
   },
   {
     name: "sleep()",
@@ -136,7 +136,7 @@ const FUNCTIONS = [
     ar: "توقف تنفيذ العملية لعدد محدد من الثواني.",
     usageEn: "Used to pause the process for a specific time.",
     usageAr: "تُستخدم لإيقاف العملية مؤقتًا لمدة محددة.",
-    header: "#include <unistd.h>"
+    // header: "#include <unistd.h>"
   },
   {
     name: "wait()",
@@ -144,7 +144,7 @@ const FUNCTIONS = [
     ar: "تُستخدم بواسطة العملية الأب للانتظار حتى تنتهي العملية الابن، ولتنسيق اكتمال العملية الابن مع البرنامج الأصلي.",
     usageEn: "Used to make the parent wait until a child process finishes.",
     usageAr: "تُستخدم لجعل العملية الأب تنتظر حتى تنتهي العملية الابن.",
-    header: "#include <sys/wait.h>"
+    // header: "#include <sys/wait.h>"
   },
   {
     name: "exit()",
@@ -152,7 +152,7 @@ const FUNCTIONS = [
     ar: "تنهي العملية الحالية وتخرج برقم أو حالة محددة.",
     usageEn: "Used to end the current process and return an exit status.",
     usageAr: "تُستخدم لإنهاء العملية الحالية وإعادة حالة الخروج.",
-    header: "#include <stdlib.h>"
+    // header: "#include <stdlib.h>"
   }
 ];
 
@@ -1921,10 +1921,7 @@ function renderDefinitions() {
             <span>${usageText}</span>
           </div>
 
-          <div class="def-meta-row">
-            <span class="def-meta-label">${t.defHeader}:</span>
-            <code>${fn.header}</code>
-          </div>
+          
         </div>
       </div>
     `;
