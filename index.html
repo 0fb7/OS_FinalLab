@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Operating Systems lab — interactive step-by-step explanation of fork(), getpid(), getppid(), perror(), sleep(), wait(), exit() in C." />
+  <title>مختبر أنظمة التشغيل — شرح خطوة بخطوة</title>
+
+  <!-- Fonts: distinctive yet readable display + a refined body + a workhorse mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ================ HEADER ================ -->
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>{ }</span>
+        </div>
+        <div class="brand-text">
+          <h1 id="siteTitle" class="site-title">مختبر أنظمة التشغيل</h1>
+          <p id="siteSubtitle" class="site-subtitle">شرح تفاعلي خطوة بخطوة لاستدعاءات النظام في لغة C</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="themeBtn" class="control-btn" type="button" aria-label="Toggle theme">الوضع الداكن</button>
+        <button id="langBtn" class="control-btn control-btn--accent" type="button" aria-label="Toggle language">English</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar container">
+      <button class="nav-btn active" data-target="2" type="button">المختبر 2</button>
+      <button class="nav-btn" data-target="3" type="button">المختبر 3</button>
+      <button class="nav-btn" data-target="4" type="button">المختبر 4</button>
+      <button class="nav-btn nav-btn--secondary" data-target="defs" type="button">تعريفات الدوال</button>
+    </nav>
+  </header>
+
+  <!-- ================ INTRO ================ -->
+  <section class="intro container">
+    <p id="introText" class="intro-text">اختر مختبرًا وسؤالًا، ثم اضغط «التالي» لتتبع تنفيذ الكود سطرًا بسطر.</p>
+  </section>
+
+  <!-- ================ MAIN LEARNER ================ -->
+  <main id="learner" class="learner container">
+
+    <!-- Question selector -->
+    <aside class="sidebar">
+      <h2 class="sidebar-title" data-i18n="selectQuestion">اختر السؤال</h2>
+      <div id="questionList" class="question-list"></div>
+    </aside>
+
+    <!-- Code + Steps -->
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <h2 id="questionTitle" class="question-title"></h2>
+          <p id="questionDesc" class="question-desc"></p>
+          <span id="exampleBadge" class="example-badge" style="display:none;"></span>
+        </div>
+      </div>
+
+      <!-- Assumption box (only when fork() is involved) -->
+      <div id="assumptionBox" class="assumption-box">
+        <h3 id="assumptionTitle" class="assumption-title">افتراض المحاكاة</h3>
+        <p id="assumptionText" class="assumption-text"></p>
+      </div>
+
+      <!-- Code panel -->
+      <div class="code-panel">
+        <div class="code-panel-head">
+          <h3 class="code-title" data-i18n="codeTitle">الكود</h3>
+          <button id="copyCodeBtn" class="copy-btn" type="button">نسخ الكود</button>
+        </div>
+        <pre id="codeBlock" class="code-block" dir="ltr"></pre>
+      </div>
+
+      <!-- Step controls -->
+      <div class="step-controls">
+        <button id="prevBtn" class="step-btn" type="button">السابق</button>
+        <button id="nextBtn" class="step-btn step-btn--primary" type="button">التالي</button>
+        <button id="restartBtn" class="step-btn" type="button">إعادة التشغيل</button>
+        <button id="fullOutputBtn" class="step-btn step-btn--accent" type="button">عرض المخرجات الكاملة</button>
+        <span id="stepCounter" class="step-counter"></span>
+      </div>
+
+      <!-- Step explanation grid -->
+      <div class="step-grid">
+        <div class="info-card">
+          <h3 id="explanationTitle" class="info-card-title">شرح الخطوة</h3>
+          <p id="explanationText" class="info-card-text"></p>
+        </div>
+        <div class="info-card">
+          <h3 id="processStateTitle" class="info-card-title">حالة العمليات</h3>
+          <p id="processStateText" class="info-card-text"></p>
+        </div>
+        <div class="info-card info-card--full">
+          <h3 id="stepOutputTitle" class="info-card-title">مخرجات حتى الآن</h3>
+          <pre id="stepOutput" class="terminal terminal--small" dir="ltr"></pre>
+        </div>
+      </div>
+
+      <!-- Full Output Section -->
+      <div id="fullOutputSection" class="full-output-section">
+        <h3 id="fullOutputTitle" class="full-output-title">المخرجات الكاملة للكود</h3>
+        <p id="fullOutputNote" class="full-output-note"></p>
+        <pre id="fullOutputBox" class="terminal" dir="ltr"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================ FUNCTION DEFINITIONS ================ -->
+  <section id="definitions" class="definitions">
+    <div class="container">
+      <header class="definitions-head">
+        <h2 id="defsTitle" class="definitions-title">تعريفات الدوال</h2>
+        <p id="defsSubtitle" class="definitions-subtitle"></p>
+      </header>
+      <div id="defsContainer" class="defs-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================ FOOTER ================ -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="footer-mark">⌘</span>
+      <span class="footer-text">Powered by Fares</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
